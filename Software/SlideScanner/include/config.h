@@ -6,18 +6,20 @@
 #include "ir_release.h"
 
 #define CONFIG_FILE_NAME "/config.cfg"
+#define CONFIG_FILE_MAGIC                         0x464C4D32  /* "FLM2", change if config_file_t changes */
+
+#define CONFIG_WIFI_SSID_SIZE                     33        /* max. 32 characters + '\0' */
+#define CONFIG_WIFI_PASSWORD_SIZE                 65        /* max. 64 characters + '\0' */
 
 #define CONFIG_SCANNER_NAME                       "filmolino"
 
 #define CONFIG_SCANNER_AP_SSID                    "scanner"
 #define CONFIG_SCANNER_AP_PASSWORD                "filmolino"
 #define CONFIG_SCANNER_AP_ENABLED                 true
-#define CONFIG_SCANNER_AP_PARA_MAX_LENGTH         64
 
 #define CONFIG_SCANNER_STA_SSID                   "Your SSID"
 #define CONFIG_SCANNER_STA_PASSWORD               "Your password"
 #define CONFIG_SCANNER_STA_ENABLED                false
-#define CONFIG_SCANNER_STA_PARA_MAX_LENGTH        64
 
 #define CONFIG_DEFAULT_SLIDE_CHANGE_TIME          2000      /* 2s time to change the slide */
 #define CONFIG_DEFAULT_SLIDE_CHANGE_PULSE_TIME    250       /* 0.25s pulse time for slide change */
@@ -63,6 +65,19 @@ typedef struct {
   config_release_t  release;
 } config_scanner_t;
 
+/* Content of the config file. Only plain data is allowed here: a String or a 
+   pointer would store a memory address, which is invalid after a restart. */
+typedef struct {
+  uint32_t magic;
+  char ap_ssid[CONFIG_WIFI_SSID_SIZE];
+  char ap_password[CONFIG_WIFI_PASSWORD_SIZE];
+  char sta_ssid[CONFIG_WIFI_SSID_SIZE];
+  char sta_password[CONFIG_WIFI_PASSWORD_SIZE];
+  bool ap;
+  bool sta;
+  config_control_t control;
+} config_file_t;
+
 
 
 class Config {
@@ -76,6 +91,7 @@ class Config {
     size_t write();
     bool remove();
     void load_defaults();
+    void load_release_codes();
     config_wifi_t get_wifi();
     void set_wifi(config_wifi_t data);
     uint32_t get_delay_slide_change();
