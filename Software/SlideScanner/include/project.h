@@ -6,7 +6,7 @@
 #include "display.h"
 #include "control.h"
 #include "wifimanager.h"
-#include "Webmanager.h"
+#include "webmanager.h"
 
 // Graphics
 #include "img_filmolino.h"
@@ -22,7 +22,7 @@
 #include "img_camera_fill_active.h"
 #include "img_link_45deg.h"
 #include "img_list.h"
-#include "img_list_Active.h"
+#include "img_list_active.h"
 #include "img_play_circle_fill.h"
 #include "img_play_circle_fill_active.h"
 #include "img_x_circle_fill.h"

@@ -3,7 +3,7 @@
 #include "SPIFFS.h"
 #include "cable_release.h"
 #include "ir_release.h"
-#include "Config.h"
+#include "config.h"
 
 // Classes
 extern IrRelease ir_release;
