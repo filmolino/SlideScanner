@@ -99,11 +99,11 @@
             <summary>Access Point</summary>
             <label for="ap-ssid">
               SSID
-              <input type="text" id="ap-ssid" name="ap-ssid">
+              <input type="text" id="ap-ssid" name="ap-ssid" maxlength="32">
             </label>
             <label for="ap-pwd">
               Password
-              <input type="text" id="ap-pwd" name="ap-pwd">
+              <input type="text" id="ap-pwd" name="ap-pwd" maxlength="63">
             </label>
             <label for="ap-enable">
               <input type="checkbox" id="ap-enable" name="ap-enable" onchange="wifiModeChanged(this)">
@@ -121,11 +121,11 @@
             </div>
             <label for="sta-ssid">
               SSID
-              <input type="text" id="sta-ssid" name="sta-ssid">
+              <input type="text" id="sta-ssid" name="sta-ssid" maxlength="32">
             </label>
               <label for="sta-pwd">
               Password
-              <input type="text" id="sta-pwd" name="sta-pwd">
+              <input type="text" id="sta-pwd" name="sta-pwd" maxlength="64">
             </label>
             <label for="sta-enable">
               <input type="checkbox" id="sta-enable" name="sta-enable" onchange="wifiModeChanged(this)">

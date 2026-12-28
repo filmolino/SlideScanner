@@ -54,16 +54,10 @@ wifimanager_mode_t WiFiManager::getMode() {
 }
 
 void WiFiManager::start_AP() {
-  char ap_ssid[CONFIG_SCANNER_AP_PARA_MAX_LENGTH];
-  char ap_password[CONFIG_SCANNER_AP_PARA_MAX_LENGTH];
-
   Serial.print("Starting AP...");
 
-  wset.ap_ssid.toCharArray((char *)&ap_ssid, CONFIG_SCANNER_AP_PARA_MAX_LENGTH, 0);
-  wset.ap_password.toCharArray((char *)&ap_password, CONFIG_SCANNER_AP_PARA_MAX_LENGTH, 0);
-
   WiFi.mode(WIFI_MODE_APSTA);
-  WiFi.softAP(ap_ssid, ap_password);
+  WiFi.softAP(wset.ap_ssid.c_str(), wset.ap_password.c_str());
 
   wifi_mode = WIFIMANAGER_MODE_AP;
 
@@ -72,22 +66,16 @@ void WiFiManager::start_AP() {
   Serial.println(IP);
 
   Serial.print("ssid ");
-  Serial.println(ap_ssid);
+  Serial.println(wset.ap_ssid);
   Serial.print("password ");
-  Serial.println(ap_password);
+  Serial.println(wset.ap_password);
 }
 
 bool WiFiManager::start_STA()
 {
-  char sta_ssid[CONFIG_SCANNER_STA_PARA_MAX_LENGTH];
-  char sta_password[CONFIG_SCANNER_STA_PARA_MAX_LENGTH];
-
   Serial.print("Starting STA...");
 
-  wset.sta_ssid.toCharArray((char *)&sta_ssid, CONFIG_SCANNER_AP_PARA_MAX_LENGTH, 0);
-  wset.sta_password.toCharArray((char *)&sta_password, CONFIG_SCANNER_AP_PARA_MAX_LENGTH, 0);
-
-  WiFi.begin(sta_ssid, sta_password);
+  WiFi.begin(wset.sta_ssid.c_str(), wset.sta_password.c_str());
 
   long startTime = millis();
   while (WiFi.status() != WL_CONNECTED) {
